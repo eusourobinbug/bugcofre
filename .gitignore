@@ -1,0 +1,49 @@
+# Dependências e gerados
+node_modules/
+.expo/
+dist/
+.test-build/
+web-build/
+
+# Pastas nativas geradas pelo prebuild (Continuous Native Generation)
+android/
+ios/
+
+# Builds e instaladores — binários só em Releases, nunca no código
+*.apk
+*.aab
+*.ipa
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+
+# Segredos e ambiente local
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+credentials.json
+google-services.json
+GoogleService-Info.plist
+
+# Dados do cofre e mídia — NUNCA versionar
+afterhours-vault/
+vault/
+*.ahv
+*.vault-id
+*.jpg
+*.jpeg
+*.png.bak
+*.mp4
+*.mov
+
+# Registros e sistema
+*.log
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,51 @@
+{
+  "name": "afterhours",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start --dev-client",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "prebuild": "expo prebuild --clean",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/build-tests.mjs && node .test-build/vault-format.test.mjs && node .test-build/security.test.mjs && node .test-build/detector.test.mjs && node .test-build/scan-resume.test.mjs && node .test-build/export.test.mjs",
+    "test:format": "node scripts/build-tests.mjs && node .test-build/vault-format.test.mjs",
+    "test:security": "node scripts/build-tests.mjs && node .test-build/security.test.mjs",
+    "inspect:vault": "esbuild scripts/inspect-vault.ts --bundle --platform=node --format=esm --log-level=warning --outfile=.test-build/inspect-vault.mjs && node .test-build/inspect-vault.mjs",
+    "export:android": "expo export --platform android --output-dir dist/android",
+    "export:ios": "expo export --platform ios --output-dir dist/ios",
+    "check": "expo install --check && tsc --noEmit && npm test"
+  },
+  "dependencies": {
+    "@expo/vector-icons": "^15.0.2",
+    "@noble/hashes": "^2.4.0",
+    "expo": "~55.0.32",
+    "expo-asset": "~55.0.20",
+    "expo-crypto": "~55.0.19",
+    "expo-file-system": "~55.0.26",
+    "expo-font": "~55.0.8",
+    "expo-image": "~55.0.11",
+    "expo-image-manipulator": "~55.0.21",
+    "expo-image-picker": "~55.0.24",
+    "expo-local-authentication": "~55.0.18",
+    "expo-media-library": "~55.0.21",
+    "expo-screen-capture": "~55.0.18",
+    "expo-secure-store": "~55.0.18",
+    "expo-sharing": "~55.0.25",
+    "expo-status-bar": "~55.0.6",
+    "expo-system-ui": "~55.0.22",
+    "expo-video": "~55.0.21",
+    "jpeg-js": "^0.4.4",
+    "react": "19.2.0",
+    "react-native": "0.83.10",
+    "react-native-fast-tflite": "^3.0.1",
+    "react-native-nitro-modules": "^0.37.2",
+    "react-native-safe-area-context": "~5.6.2"
+  },
+  "devDependencies": {
+    "@types/react": "~19.2.2",
+    "esbuild": "^0.28.2",
+    "typescript": "~5.9.2"
+  },
+  "private": true
+}

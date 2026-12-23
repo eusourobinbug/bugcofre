@@ -1,0 +1,20 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- Análise da galeria com a tela bloqueada: serviço em primeiro plano com notificação. -->
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING" />
+  <uses-permission android:name="android.permission.WAKE_LOCK" />
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <!-- "Acesso a todos os arquivos" (Android 11+): concedida pelo usuário nas configurações;
+       usada só para apagar originais da galeria que o usuário confirmou no app. -->
+  <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+  <!-- "Gerenciamento de mídia" (Android 12+): dispensa o diálogo do sistema no caminho padrão. -->
+  <uses-permission android:name="android.permission.MANAGE_MEDIA" />
+
+  <application>
+    <service
+      android:name="expo.modules.afterhoursscan.ScanForegroundService"
+      android:exported="false"
+      android:foregroundServiceType="dataSync|mediaProcessing" />
+  </application>
+</manifest>
